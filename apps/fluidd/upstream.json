@@ -1,10 +1,10 @@
 {
   "project": "fluidd-core/fluidd",
-  "version": "v1.38.0",
-  "source_commit": "9331d7ed0a98fba53b925fd409407eaa85c53c51",
-  "asset_url": "https://github.com/fluidd-core/fluidd/releases/download/v1.38.0/fluidd.zip",
-  "asset_size": 4427087,
-  "asset_sha256": "71b29320c59d185a52a06250a17ed494a471ea163d1d9c4a821b9cb4bf57dd97",
+  "version": "v1.38.1",
+  "source_commit": "8823798fbd0e8dda5e1353b6beabef6024940717",
+  "asset_url": "https://github.com/fluidd-core/fluidd/releases/download/v1.38.1/fluidd.zip",
+  "asset_size": 4425434,
+  "asset_sha256": "eea2b7e95dbe4b1ddec4fc97547a36fd8aeac411070ad86f6cd77d67ddb57bc6",
   "license": "GPL-3.0-only",
-  "license_source": "https://github.com/fluidd-core/fluidd/blob/9331d7ed0a98fba53b925fd409407eaa85c53c51/LICENSE"
+  "license_source": "https://github.com/fluidd-core/fluidd/blob/8823798fbd0e8dda5e1353b6beabef6024940717/LICENSE"
 }

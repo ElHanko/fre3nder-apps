@@ -41,7 +41,8 @@ class MoonrakerRecipeTests(unittest.TestCase):
     def test_manifest_matches_system_app_contract(self):
         manifest = tomllib.loads((RECIPE / "manifest.toml.in").read_text())
         self.assertEqual(manifest["app"]["name"], "moonraker")
-        self.assertGreaterEqual(manifest["app"]["release_serial"], 0)
+        self.assertEqual(manifest["app"]["version"], "git.73e8d79-fre3nder.1")
+        self.assertEqual(manifest["app"]["release_serial"], 3)
         self.assertEqual(manifest["publisher"]["id"], "fre3nder-official")
         self.assertEqual(manifest["target"], {
             "platform": "fre3nder-x2000", "arch": "mipsel"
@@ -54,7 +55,7 @@ class MoonrakerRecipeTests(unittest.TestCase):
     def test_upstream_and_lock_are_pinned(self):
         upstream = json.loads((RECIPE / "upstream.json").read_text())
         self.assertEqual(upstream["commit"],
-                         "b559b9a81161f958a43c2f527b6ad96f73310d5d")
+                         "73e8d797660c157ba5740820bef4238c5537e731")
         self.assertEqual(upstream["repository"],
                          "https://github.com/Arksine/moonraker.git")
         lock = json.loads((RECIPE / "python-wheels.json").read_text())

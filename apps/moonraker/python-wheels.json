@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "purpose": "Pure-Python wheels required by pinned Moonraker dependencies that are not supplied at a compatible version by Buildroot 2025.02.18",
-  "retrieved": "2026-09-03",
+  "purpose": "Pinned pure-Python wheels for Moonraker on Fre3nder",
+  "retrieved": "2026-12-05",
   "source": "PyPI",
   "target": {
     "python": "3.12",
@@ -12,11 +12,11 @@
   "wheels": [
     {
       "name": "apprise",
-      "version": "1.9.3",
-      "filename": "apprise-1.9.3-py3-none-any.whl",
-      "sha256": "e9b5abb73244c21a30ee493860f8d4ae80665d225b1b436179d48db4f6fc5b9e",
+      "version": "1.11.0",
+      "filename": "apprise-1.11.0-py3-none-any.whl",
+      "sha256": "6abc6d9f8dddedfe14b2918c3553146894ac6e3dad401deaf854b20b4c455d38",
       "license": "BSD-2-Clause",
-      "source_url": "https://pypi.org/project/apprise/1.9.3/"
+      "source_url": "https://pypi.org/project/apprise/1.11.0/"
     },
     {
       "name": "importlib-metadata",

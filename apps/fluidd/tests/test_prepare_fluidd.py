@@ -57,13 +57,13 @@ class FluiddSourceTests(unittest.TestCase):
     def test_pinned_manifest_and_service(self):
         manifest = tomllib.loads((SOURCE / "manifest.toml.in").read_text())
         self.assertEqual(manifest["app"], {
-            "name": "fluidd", "version": "1.38.0-fre3nder.1", "release_serial": 3,
+            "name": "fluidd", "version": "1.38.1-fre3nder.1", "release_serial": 4,
         })
         self.assertEqual(manifest["runtime"]["autostart"], False)
         self.assertEqual(manifest["web"]["frontend"], True)
         upstream = json.loads((SOURCE / "upstream.json").read_text())
-        self.assertEqual(upstream["asset_size"], 4427087)
-        self.assertEqual(upstream["asset_sha256"], "71b29320c59d185a52a06250a17ed494a471ea163d1d9c4a821b9cb4bf57dd97")
+        self.assertEqual(upstream["asset_size"], 4425434)
+        self.assertEqual(upstream["asset_sha256"], "eea2b7e95dbe4b1ddec4fc97547a36fd8aeac411070ad86f6cd77d67ddb57bc6")
         service = (SOURCE / "service").read_text()
         for forbidden in ("urllib", "urlopen", "https://", "moonraker.conf", "frontend/active", "S62"):
             self.assertNotIn(forbidden, service)

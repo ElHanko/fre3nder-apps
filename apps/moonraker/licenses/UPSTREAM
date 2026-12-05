@@ -1,7 +1,7 @@
 Moonraker source: https://github.com/Arksine/moonraker.git
-Commit: b559b9a81161f958a43c2f527b6ad96f73310d5d
+Commit: 73e8d797660c157ba5740820bef4238c5537e731
 GPL-3.0-only; see upstream LICENSE in staged source.
-License source: https://github.com/Arksine/moonraker/blob/b559b9a81161f958a43c2f527b6ad96f73310d5d/LICENSE
+License source: https://github.com/Arksine/moonraker/blob/73e8d797660c157ba5740820bef4238c5537e731/LICENSE
 Bundled universal wheels retain their license texts in payload/python;
 versions, SHA-256 hashes and redistribution licenses are in python-wheels.json.
 

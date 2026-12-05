@@ -18,8 +18,10 @@ source commit and a directory containing the locked wheels:
 apps/moonraker/scripts/prepare-moonraker --source <moonraker-checkout> --wheels <wheel-cache>
 ```
 
-For a fresh clone, the optional input fetcher fills the ignored local cache
-from the pinned Moonraker Git commit and the SHA-256-locked PyPI wheels:
+The input fetcher fills the ignored local cache from the pinned Moonraker Git
+commit and the SHA-256-locked PyPI wheels. Select a separate cache with
+`--cache DIR` when an existing cache holds a different revision. For a fresh
+default cache:
 
 ```sh
 apps/moonraker/scripts/fetch-moonraker-inputs
@@ -54,9 +56,9 @@ source. Bundled source and wheels retain their upstream license texts.
 
 Use `scripts/build-fre3app local/moonraker/package --key <official-app-key>` for a
 release recipe with a positive, increasing `release_serial`. For a development
-snapshot, use `--develop --version <unique-development-version>`; its serial
-is zero. The checked-in template has release serial `2`, following the
-`git.9e676eb-fre3nder.1` system package at serial `1`.
+snapshot, use `--develop --version <unique-development-version>` for serial
+zero. The checked-in template uses serial `3`, following
+`git.b559b9a-fre3nder.1` at serial `2`.
 For explicitly selected stable metadata, pass both `--version VERSION` and
 `--release-serial N` to that same builder, choosing an unused release identity.
 The maintained template and pins remain unchanged; no serial is assigned for you.

@@ -34,12 +34,12 @@
       "version": "4.15.1"
     },
     {
-      "filename": "certifi-2026.7.22-py3-none-any.whl",
+      "filename": "certifi-2026.11.20-py3-none-any.whl",
       "license": "MPL-2.0",
       "name": "certifi",
-      "sha256": "62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775",
-      "source_url": "https://pypi.org/project/certifi/2026.7.22/",
-      "version": "2026.7.22"
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "source_url": "https://pypi.org/project/certifi/2026.11.20/",
+      "version": "2026.11.20"
     },
     {
       "filename": "charset_normalizer-3.5.1-py3-none-any.whl",
@@ -50,12 +50,12 @@
       "version": "3.5.1"
     },
     {
-      "filename": "dnspython-2.8.0-py3-none-any.whl",
+      "filename": "dnspython-2.9.2-py3-none-any.whl",
       "license": "ISC",
       "name": "dnspython",
-      "sha256": "01d9bbc4a2d76bf0db7c1f729812ded6d912bd318d3b1cf81d30c0f845dbf3af",
-      "source_url": "https://pypi.org/project/dnspython/2.8.0/",
-      "version": "2.8.0"
+      "sha256": "af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8",
+      "source_url": "https://pypi.org/project/dnspython/2.9.2/",
+      "version": "2.9.2"
     },
     {
       "filename": "h11-0.16.0-py3-none-any.whl",
@@ -106,12 +106,12 @@
       "version": "1.9.1"
     },
     {
-      "filename": "pyasn1-0.6.4-py3-none-any.whl",
+      "filename": "pyasn1-0.6.5-py3-none-any.whl",
       "license": "BSD-2-Clause",
       "name": "pyasn1",
-      "sha256": "deda9277cfd454080ec40b207fb6df82206a3a2688735233cdcd8d3d565f088b",
-      "source_url": "https://pypi.org/project/pyasn1/0.6.4/",
-      "version": "0.6.4"
+      "sha256": "4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587",
+      "source_url": "https://pypi.org/project/pyasn1/0.6.5/",
+      "version": "0.6.5"
     },
     {
       "filename": "qrcode-8.0-py3-none-any.whl",

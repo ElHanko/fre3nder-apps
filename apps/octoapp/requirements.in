@@ -1,4 +1,4 @@
-# OctoApp 3.2.4 local Moonraker runtime on Python 3.12.
+# OctoApp local Moonraker runtime on Python 3.12.
 # Pillow and pycryptodomex are staged separately because they contain
 # target-native extensions; this file intentionally contains only pure-Python
 # wheels.

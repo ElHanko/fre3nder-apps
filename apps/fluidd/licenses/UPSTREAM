@@ -1,11 +1,11 @@
-Fluidd 1.38.0 is sourced from fluidd-core/fluidd, tag v1.38.0,
-commit 9331d7ed0a98fba53b925fd409407eaa85c53c51.
-Release asset: https://github.com/fluidd-core/fluidd/releases/download/v1.38.0/fluidd.zip
-Expected bytes: 4427087
-SHA-256: 71b29320c59d185a52a06250a17ed494a471ea163d1d9c4a821b9cb4bf57dd97
+Fluidd 1.38.1 is sourced from fluidd-core/fluidd, tag v1.38.1,
+commit 8823798fbd0e8dda5e1353b6beabef6024940717.
+Release asset: https://github.com/fluidd-core/fluidd/releases/download/v1.38.1/fluidd.zip
+Expected bytes: 4425434
+SHA-256: eea2b7e95dbe4b1ddec4fc97547a36fd8aeac411070ad86f6cd77d67ddb57bc6
 
 Upstream declares GNU GPL version 3 in its LICENSE file:
-https://github.com/fluidd-core/fluidd/blob/9331d7ed0a98fba53b925fd409407eaa85c53c51/LICENSE
+https://github.com/fluidd-core/fluidd/blob/8823798fbd0e8dda5e1353b6beabef6024940717/LICENSE
 LICENSE.fluidd contains the GNU GPL version 3 license text. The Fluidd
 release payload is bundled only when the pinned archive passes size, hash,
 archive-safety, and identity checks during host preparation.

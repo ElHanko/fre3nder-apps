@@ -12,8 +12,8 @@ The repository contains:
 
 - a deterministic `.fre3app` builder;
 - a minimal `dummy` package used to qualify the format and lifecycle contract;
-- the pinned Fluidd 1.38.0 web frontend recipe;
-- the pinned OctoApp 3.2.4 local-Moonraker application recipe;
+- the pinned Fluidd 1.38.1 web frontend recipe;
+- the pinned OctoApp 3.2.5 local-Moonraker application recipe;
 - the optional `fre3nder-app-update` signed repository-index client;
 - host-side tests for reproducibility and package signatures.
 
@@ -48,10 +48,11 @@ still require the applicable operator authorization.
 
 ## Optional repository discovery
 
-`fre3nder-app-update` checks a single operator-configured repository index and
-exposes verified package offers in its persistent app data. Without a configured
-URL and existing repository public key it performs no network access. It does
-not download or install packages and receives no management-socket permissions.
+`fre3nder-app-update` checks one configured repository index with its existing
+public key and exposes verified offers in persistent app data. The background
+service fetches index files. On explicit request, Management invokes the
+unprivileged client to download a selected package and stages it for a separate
+Package-Core install or update.
 
 ```sh
 apps/fre3nder-app-update/scripts/prepare-fre3nder-app-update
@@ -74,7 +75,7 @@ apps/fluidd/scripts/prepare-fluidd
 scripts/build-fre3app local/fluidd/package --key <signing-key>
 ```
 
-`prepare-fluidd` downloads the exact v1.38.0 asset listed in
+`prepare-fluidd` downloads the exact v1.38.1 asset listed in
 `apps/fluidd/upstream.json`, checks its size and SHA-256, safely extracts it
 into `local/fluidd/package/payload/`, and validates `index.html` and
 `release_info.json`. `--archive <file>` uses a previously downloaded archive
@@ -88,11 +89,11 @@ information are recorded in `apps/fluidd/upstream.json` and
 `apps/fluidd/licenses/UPSTREAM`. The package carries the GPL version 3 text in
 `apps/fluidd/licenses/LICENSE.fluidd`.
 
-The `1.38.0-fre3nder.1` package uses release serial `3`, following the existing
-`1.37.6-fre3nder.2` package at serial `2`. The packaging revision suffix and
+The `1.38.1-fre3nder.1` package uses release serial `4`, following
+`1.38.0-fre3nder.1` at serial `3`. The packaging revision suffix and
 the monotonically increasing release serial are independent.
 
-Fluidd 1.38.0 uses Moonraker's existing extensions API. Its new firmware update
+Fluidd uses Moonraker's extensions API. Its firmware update
 UI requires an `aldis` agent or registered service, which Fre3nder does not
 bundle or configure. No agent, updater or privileged firmware access is added
 by these recipes. System and firmware updates remain platform-owned; retain

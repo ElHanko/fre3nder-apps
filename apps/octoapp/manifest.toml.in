@@ -2,8 +2,8 @@ format = 1
 
 [app]
 name = "octoapp"
-version = "3.2.4-fre3nder.4"
-release_serial = 4
+version = "3.2.5-fre3nder.1"
+release_serial = 5
 [publisher]
 id = "fre3nder-official"
 key_fingerprint = "@PUBLISHER_FINGERPRINT@"

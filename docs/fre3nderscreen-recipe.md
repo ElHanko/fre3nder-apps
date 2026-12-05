@@ -7,10 +7,8 @@ imports the neutral app artifact and packages/signs the `.fre3app`.
 ## Source and artifact contract
 
 `fre3nder/configs/x2000/sources.json` is the sole production source pin.
-The pin selects Screen `2026.4.a` at
-`e5bce78a75c200d22ac633c499023cfcfc74eb7a`, using LVGL 9.6.0,
-libhv 1.3.4 with embedded nlohmann/json 3.12.0, and spdlog 1.17.0 with
-bundled fmt 12.1.0. LVGL's
+The pinned Screen source uses LVGL 9.6.0, libhv 1.3.4 with embedded
+nlohmann/json 3.12.0, and spdlog 1.17.0 with bundled fmt 12.1.0. LVGL's
 integrated fbdev/evdev/SDL drivers replace the separate `lv_drivers` submodule.
 `fre3nder/scripts/build-x2000-fre3nderscreen` fetches the pinned commit in release
 mode, verifies the three submodule pins, applies the single opt-in evdev
@@ -43,7 +41,7 @@ selection and no fallback to an old file set.
 
 ## Release package
 
-The release template is `2026.4.a-fre3nder.1` with `release_serial = 4`. Release
+The release template is `2026.4-fre3nder.1` with `release_serial = 5`. Release
 serials must be positive and increase for subsequent releases. Development packages
 use serial `0`; Core requires explicit `--allow-downgrade` to replace an installed release
 with one of them. Packaging does not install or downgrade any app.
@@ -55,7 +53,7 @@ apps/fre3nderscreen/scripts/build-fre3nderscreen-release \
   --artifact <fre3nder-app-artifact-dir> --key <private-ed25519-key>
 ```
 
-The wrapper accepts release artifacts from source version `2026.4.a` only.
+The wrapper accepts release artifacts from source version `2026.4`.
 It replaces the generated package source, rejecting symlinked recipe
 boundaries and a non-directory source,
 then calls `prepare-fre3nderscreen` and `build-fre3app`. Errors stop the wrapper;
@@ -105,7 +103,7 @@ It uses `prepare-fre3nderscreen --develop` and
 `<artifact.source.release>-fre3nder.0.<apps-commit>`, serial `0`.
 `artifact.source.release` is `YEAR.SERIES.<screen-commit>` (seven commit
 characters). The Screen checkout supplies the development series, independently
-of the release package template. For example, `2026.4.a` yields
+of the release package template. For example, `2026.4` yields
 `2026.4.<screen-commit>`.
 The wrapper allows tracked recipe changes but reports `Recipe worktree: dirty`.
 Commit-based version strings do not identify pending changes; inspect the source
@@ -116,9 +114,8 @@ For non-signing import validation, `apps/fre3nderscreen/scripts/prepare-fre3nder
 --artifact <artifact-app-dir> --output <unused-temporary-directory>` validates
 and prepares a package source from an existing Development artifact only; it
 performs no build or signing. The [staging inventory](package-staging.md) records
-the deliberate removal of the duplicate root default config. Versions and
-serials remain unchanged; do not republish changed package bytes with an
-existing release identity.
+the removal of the duplicate root default config. Each published package
+version and serial identifies a single release.
 
 ## Verify a release package
 

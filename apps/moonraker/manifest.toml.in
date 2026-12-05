@@ -2,8 +2,8 @@ format = 1
 
 [app]
 name = "moonraker"
-version = "git.b559b9a-fre3nder.1"
-release_serial = 2
+version = "git.73e8d79-fre3nder.1"
+release_serial = 3
 
 [publisher]
 id = "fre3nder-official"

@@ -42,17 +42,17 @@ class OctoAppRecipeTests(unittest.TestCase):
             manifest["app"],
             {
                 "name": "octoapp",
-                "version": "3.2.4-fre3nder.4",
-                "release_serial": 4,
+                "version": "3.2.5-fre3nder.1",
+                "release_serial": 5,
             },
         )
         self.assertEqual(manifest["runtime"]["autostart"], True)
 
         upstream = json.loads((SOURCE / "upstream.json").read_text())
-        self.assertEqual(upstream["version"], "3.2.4")
+        self.assertEqual(upstream["version"], "3.2.5")
         self.assertEqual(
             upstream["commit"],
-            "f6d0cc21aefe77e54aa8e8674c65e911bed1a55e",
+            "3ac363ec82f21f5c59f51ae3698754c85c226060",
         )
         self.assertEqual(upstream["license"], "AGPL-3.0-or-later")
 
