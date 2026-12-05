@@ -145,6 +145,13 @@ def prepare(source, wheels, output, *, upstream=None, lock=None):
         stage = pathlib.Path(tmp) / 'payload'
         print('prepare-moonraker: staging pinned source', flush=True)
         copy_source(source, stage / 'source')
+        runtime_version = upstream.get('runtime_version', '')
+        match = re.fullmatch(r'v\d+\.\d+\.\d+-\d+-g([0-9a-f]{7,40})',
+                             runtime_version)
+        if not match or not upstream['commit'].startswith(match.group(1)):
+            fail('Moonraker runtime version does not match source pin')
+        (stage / 'source/moonraker/.version').write_text(
+            runtime_version + '\n', encoding='utf-8')
         print('prepare-moonraker: verifying pinned wheels', flush=True)
         copy_wheels(wheels, lock, stage / 'python')
         provenance = {

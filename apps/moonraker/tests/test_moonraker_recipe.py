@@ -41,8 +41,8 @@ class MoonrakerRecipeTests(unittest.TestCase):
     def test_manifest_matches_system_app_contract(self):
         manifest = tomllib.loads((RECIPE / "manifest.toml.in").read_text())
         self.assertEqual(manifest["app"]["name"], "moonraker")
-        self.assertEqual(manifest["app"]["version"], "git.73e8d79-fre3nder.1")
-        self.assertEqual(manifest["app"]["release_serial"], 3)
+        self.assertEqual(manifest["app"]["version"], "git.73e8d79-fre3nder.2")
+        self.assertEqual(manifest["app"]["release_serial"], 4)
         self.assertEqual(manifest["publisher"]["id"], "fre3nder-official")
         self.assertEqual(manifest["target"], {
             "platform": "fre3nder-x2000", "arch": "mipsel"
@@ -151,6 +151,7 @@ class MoonrakerRecipeTests(unittest.TestCase):
             local_recipe.mkdir()
             upstream = {
                 "schema": 1, "python": "3.12", "commit": commit,
+                "runtime_version": f"v1.0.0-0-g{commit[:7]}",
                 "repository": "https://example.invalid/fixture.git"
             }
             lock = {
@@ -172,6 +173,8 @@ class MoonrakerRecipeTests(unittest.TestCase):
                 self.assertEqual((output / "python/testdep/__init__.py").read_bytes(),
                                  wheel_data)
                 self.assertFalse((output / "source/.git").exists())
+                self.assertEqual((output / "source/moonraker/.version").read_text(),
+                                 upstream["runtime_version"] + "\n")
                 self.assertEqual(json.loads((output / "provenance.json").read_text())
                                  ["source"]["commit"], commit)
                 package = base / "package"
@@ -181,7 +184,7 @@ class MoonrakerRecipeTests(unittest.TestCase):
                 self.assertEqual({p.relative_to(package).as_posix() for p in package.rglob("*") if p.is_file()}, {
                     "manifest.toml.in", "service", "licenses/UPSTREAM", "upstream.json", "python-wheels.json",
                     "payload/source/moonraker/moonraker.py", "payload/python/testdep/__init__.py",
-                    "payload/provenance.json",
+                    "payload/provenance.json", "payload/source/moonraker/.version",
                 })
                 maintained = {p: p.read_bytes() for p in local_recipe.rglob('*') if p.is_file()}
                 selected_upstream = base / 'selected-upstream.json'

@@ -3,6 +3,7 @@
   "project": "moonraker",
   "repository": "https://github.com/Arksine/moonraker.git",
   "commit": "73e8d797660c157ba5740820bef4238c5537e731",
+  "runtime_version": "v0.11.0-11-g73e8d79",
   "license": "GPL-3.0-only",
   "python": "3.12"
 }
