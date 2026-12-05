@@ -360,12 +360,12 @@ def extract_wheel(path: Path, destination: Path, installed: set[str]) -> None:
             target.chmod(0o644)
 
 
-def copy_tree_checked(source: Path, destination: Path, *, exclude=()) -> None:
+def copy_tree_checked(source: Path, destination: Path, *, exclude=(), preserve_bytecode=False) -> None:
     if source.is_symlink() or not source.is_dir():
         fail(f"dependency source is missing or unsafe: {source}")
     for path in sorted(source.rglob("*")):
         relative = path.relative_to(source)
-        if relative.parts[0] in exclude or "__pycache__" in relative.parts or path.suffix in (".pyc", ".pyo"):
+        if relative.parts[0] in exclude or "__pycache__" in relative.parts or path.suffix == ".pyo" or (path.suffix == ".pyc" and not preserve_bytecode):
             continue
         target = destination / relative
         if path.is_symlink():
@@ -428,7 +428,11 @@ def stage_pillow(buildroot_output: Path, destination: Path) -> None:
     if not extensions:
         fail("cross-built Pillow lacks _imaging extension")
     validate_pillow_abi(buildroot_output, extensions)
-    copy_tree_checked(pil, destination / "PIL")
+    copy_tree_checked(pil, destination / "PIL", preserve_bytecode=True)
+    for module in ("__init__", "Image"):
+        if not any((destination / "PIL" / (module + suffix)).is_file()
+                   for suffix in (".py", ".pyc")):
+            fail(f"staged Pillow lacks required module: {module}")
     copy_tree_checked(dist_infos[0], destination / dist_infos[0].name)
 
 
@@ -711,6 +715,7 @@ def main() -> int:
                 b'Maintained recipe baseline notices; selected build inputs are upstream.json, python-wheels.json and requirements.in.\n\n'
                 + checked_file(SOURCE / 'licenses/UPSTREAM'))
         with package_stage(SOURCE, output, files=PACKAGE_FILES, overrides=inputs,
+                           bytecode_roots=("payload/python/site-packages/PIL",),
                            protected=(args.upstream, args.lock, args.requirements, args.source, args.wheel_dir,
                                       args.buildroot_output, ROOT / 'local/octoapp/pycryptodomex')) as stage:
             prepare(

@@ -35,10 +35,16 @@ def input_digest(inputs):
     return digest.hexdigest()
 
 
-def validate_source(source):
+def validate_source(source, *, bytecode_roots=()):
     for path in source.rglob("*"):
         relative = path.relative_to(source)
-        if any(part in CACHES for part in relative.parts) or path.suffix in (".pyc", ".pyo"):
+        allowed_bytecode = (
+            path.suffix == ".pyc"
+            and any(relative.is_relative_to(root) for root in bytecode_roots)
+        )
+        if (any(part in CACHES for part in relative.parts)
+                or path.suffix == ".pyo"
+                or (path.suffix == ".pyc" and not allowed_bytecode)):
             raise ValueError(f"cache in package source: {relative}")
         if path.is_symlink():
             raise ValueError(f"symlink in package source: {relative}")
@@ -49,7 +55,7 @@ def validate_source(source):
 
 
 @contextmanager
-def package_stage(recipe, output, *, files=(), overrides=None, protected=()):
+def package_stage(recipe, output, *, files=(), overrides=None, protected=(), bytecode_roots=()):
     """Copy named recipe files, let the app prepare payload, then replace output."""
     recipe, output = Path(recipe), Path(output)
     overrides = {} if overrides is None else overrides
@@ -87,7 +93,7 @@ def package_stage(recipe, output, *, files=(), overrides=None, protected=()):
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(data)
         yield stage
-        validate_source(stage)
+        validate_source(stage, bytecode_roots=bytecode_roots)
         previous = temporary / "previous"
         if output.exists():
             output.rename(previous)

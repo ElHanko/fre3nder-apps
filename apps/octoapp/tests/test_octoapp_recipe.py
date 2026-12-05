@@ -213,6 +213,22 @@ class OctoAppRecipeTests(unittest.TestCase):
             self.assertEqual({p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()},
                              {"module.py"})
 
+    def test_pillow_bytecode_only_payload(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            site = root / "target/usr/lib/python3.12/site-packages"
+            pil = site / "PIL"
+            pil.mkdir(parents=True)
+            (site / "pillow-11.1.0.dist-info").mkdir()
+            (site / "pillow-11.1.0.dist-info/METADATA").write_text("fixture")
+            for name in ("__init__.pyc", "Image.pyc", "_imaging.so"):
+                (pil / name).write_bytes(b"fixture")
+            output = root / "output"
+            with mock.patch.object(self.prepare, "validate_pillow_abi"):
+                self.prepare.stage_pillow(root, output)
+            self.assertTrue((output / "PIL/__init__.pyc").is_file())
+            self.assertTrue((output / "PIL/Image.pyc").is_file())
+
     def test_selected_source_lock_and_requirements_are_used_and_staged(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
